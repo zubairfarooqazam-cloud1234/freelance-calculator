@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freelance-calculator.zubairfarooq040.workers.dev/sitemap.xml
