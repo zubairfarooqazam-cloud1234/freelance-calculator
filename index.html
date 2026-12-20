@@ -1,1 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelancer Hourly Rate Calculator</title>
+  <meta name="description" content="Calculate the hourly rate you should charge as a freelancer based on your expenses, income goal, and working hours.">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+    label { display: block; margin-top: 14px; font-weight: 600; }
+    input { width: 100%; padding: 10px; font-size: 16px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; }
+    button { margin-top: 20px; padding: 12px 20px; font-size: 16px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; width: 100%; }
+    button:hover { background: #1d4ed8; }
+    #result { margin-top: 20px; padding: 16px; background: #f1f5f9; border-radius: 6px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Freelancer Hourly Rate Calculator</h1>
+  <p>Find the minimum hourly rate you should charge to cover your costs and reach your income goal.</p>
 
+  <form id="calc">
+    <label>Monthly expenses ($)
+      <input type="number" id="expenses" min="0" required>
+    </label>
+    <label>Desired monthly income after expenses ($)
+      <input type="number" id="income" min="0" required>
+    </label>
+    <label>Tax rate (%)
+      <input type="number" id="tax" min="0" max="90" value="20" required>
+    </label>
+    <label>Billable hours per week
+      <input type="number" id="hours" min="1" max="80" value="30" required>
+    </label>
+    <button type="submit">Calculate</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('calc').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const expenses = parseFloat(document.getElementById('expenses').value);
+      const income = parseFloat(document.getElementById('income').value);
+      const taxRate = parseFloat(document.getElementById('tax').value) / 100;
+      const weeklyHours = parseFloat(document.getElementById('hours').value);
+
+      const monthlyHours = weeklyHours * 52 / 12;
+      const neededBeforeTax = (expenses + income) / (1 - taxRate);
+      const hourlyRate = neededBeforeTax / monthlyHours;
+
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.textContent =
+        'Minimum hourly rate: $' + hourlyRate.toFixed(2) + '\n' +
+        'Required monthly revenue (before tax): $' + neededBeforeTax.toFixed(2);
+      result.style.whiteSpace = 'pre-line';
+    });
+  </script>
+</body>
+</html>
