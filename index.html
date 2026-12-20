@@ -3,58 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Freelancer Hourly Rate Calculator</title>
-  <meta name="description" content="Calculate the hourly rate you should charge as a freelancer based on your expenses, income goal, and working hours.">
+  <title>Freelancer Hourly Rate Calculator (Free Tool)</title>
+  <meta name="description" content="Free freelancer hourly rate calculator. Find the minimum rate to charge based on expenses, taxes, income goal, time off, and billable hours.">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; color: #222; line-height: 1.5; }
-    label { display: block; margin-top: 14px; font-weight: 600; }
-    input { width: 100%; padding: 10px; font-size: 16px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; }
-    button { margin-top: 20px; padding: 12px 20px; font-size: 16px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; width: 100%; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #1e293b; line-height: 1.6; }
+    header, main, footer { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+    header { padding-top: 40px; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 20px; margin-top: 36px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 24px; margin-top: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-weight: 600; font-size: 14px; }
+    input { width: 100%; padding: 10px; font-size: 16px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .hint { display: block; font-size: 12px; color: #64748b; font-weight: 400; }
+    button { width: 100%; margin-top: 20px; padding: 12px; font-size: 16px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
     button:hover { background: #1d4ed8; }
-    #result { margin-top: 20px; padding: 16px; background: #f1f5f9; border-radius: 6px; display: none; }
+    .secondary { background: #e2e8f0; color: #1e293b; }
+    .secondary:hover { background: #cbd5e1; }
+    .big { font-size: 36px; font-weight: 700; color: #2563eb; margin: 4px 0 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+    td:last-child { text-align: right; font-weight: 600; }
+    details { border-bottom: 1px solid #e2e8f0; padding: 12px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    footer { font-size: 13px; color: #64748b; padding-bottom: 40px; margin-top: 40px; }
+    #result { display: none; }
   </style>
 </head>
 <body>
-  <h1>Freelancer Hourly Rate Calculator</h1>
-  <p>Find the minimum hourly rate you should charge to cover your costs and reach your income goal.</p>
+  <header>
+    <h1>Freelancer Hourly Rate Calculator</h1>
+    <p>Find the minimum hourly rate you should charge to cover your costs, taxes, and income goal. Your numbers stay in your browser.</p>
+  </header>
 
-  <form id="calc">
-    <label>Monthly expenses ($)
-      <input type="number" id="expenses" min="0" required>
-    </label>
-    <label>Desired monthly income after expenses ($)
-      <input type="number" id="income" min="0" required>
-    </label>
-    <label>Tax rate (%)
-      <input type="number" id="tax" min="0" max="90" value="20" required>
-    </label>
-    <label>Billable hours per week
-      <input type="number" id="hours" min="1" max="80" value="30" required>
-    </label>
-    <button type="submit">Calculate</button>
-  </form>
+  <main>
+    <div class="card">
+      <form id="calc">
+        <div class="grid">
+          <label>Monthly expenses ($)
+            <input type="number" id="expenses" min="0" required>
+          </label>
+          <label>Desired monthly income ($)
+            <input type="number" id="income" min="0" required>
+          </label>
+          <label>Tax rate (%)
+            <input type="number" id="tax" min="0" max="89" value="20" required>
+          </label>
+          <label>Billable hours per week
+            <input type="number" id="hours" min="1" max="80" value="30" required>
+          </label>
+          <label>Weeks off per year
+            <span class="hint">Holidays, sick days, slow periods</span>
+            <input type="number" id="weeksOff" min="0" max="51" value="4" required>
+          </label>
+        </div>
+        <button type="submit">Calculate my rate</button>
+      </form>
+    </div>
 
-  <div id="result"></div>
+    <div class="card" id="result">
+      <p>Minimum hourly rate</p>
+      <div class="big" id="rate"></div>
+      <table>
+        <tr><td>Daily rate (5-day week)</td><td id="daily"></td></tr>
+        <tr><td>Weekly revenue needed</td><td id="weekly"></td></tr>
+        <tr><td>Monthly revenue needed (before tax)</td><td id="monthly"></td></tr>
+        <tr><td>Annual revenue needed (before tax)</td><td id="annual"></td></tr>
+      </table>
+      <button type="button" class="secondary" id="copy">Copy hourly rate</button>
+    </div>
+
+    <h2>How this calculator works</h2>
+    <div class="card">
+      <p><strong>1. Cover costs and income, then add tax:</strong><br>
+      Monthly revenue needed = (expenses + income) ÷ (1 − tax rate)</p>
+      <p><strong>2. Count your real working hours:</strong><br>
+      Billable hours per year = weekly hours × (52 − weeks off)</p>
+      <p><strong>3. Divide revenue by hours:</strong><br>
+      Hourly rate = monthly revenue needed ÷ (annual hours ÷ 12)</p>
+      <p>Most freelancers overestimate their billable time. If you spend time on admin, sales, and invoicing, count only the hours you can bill to clients.</p>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Should I include taxes in my rate?</summary>
+      <p>Yes. Income tax and self-employment tax reduce what you keep, so you need to charge enough to cover them. Enter your expected effective tax rate, which is often lower than your top bracket.</p>
+    </details>
+    <details>
+      <summary>What counts as billable hours?</summary>
+      <p>Only time spent on paid client work. Admin, marketing, email, and learning are not billable, even though they're part of the job.</p>
+    </details>
+    <details>
+      <summary>Is my data stored or sent anywhere?</summary>
+      <p>No. Your values are saved only in your own browser so they're filled in next time. Nothing is sent to a server.</p>
+    </details>
+    <details>
+      <summary>Should I charge hourly or by project?</summary>
+      <p>Hourly rates are simple to calculate, but project pricing often earns more because you're paid for results, not time. Use this calculator to set your baseline, then price projects above it.</p>
+    </details>
+  </main>
+
+  <footer>
+    <p>Free tool. Results are estimates, not financial or tax advice.</p>
+  </footer>
 
   <script>
-    document.getElementById('calc').addEventListener('submit', function (e) {
+    const $ = id => document.getElementById(id);
+    const fields = ['expenses', 'income', 'tax', 'hours', 'weeksOff'];
+
+    // Restore saved values
+    fields.forEach(f => {
+      const saved = localStorage.getItem('calc-' + f);
+      if (saved !== null) $(f).value = saved;
+    });
+
+    const money = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    $('calc').addEventListener('submit', e => {
       e.preventDefault();
 
-      const expenses = parseFloat(document.getElementById('expenses').value);
-      const income = parseFloat(document.getElementById('income').value);
-      const taxRate = parseFloat(document.getElementById('tax').value) / 100;
-      const weeklyHours = parseFloat(document.getElementById('hours').value);
+      const expenses = parseFloat($('expenses').value) || 0;
+      const income = parseFloat($('income').value) || 0;
+      const taxRate = (parseFloat($('tax').value) || 0) / 100;
+      const weeklyHours = parseFloat($('hours').value) || 0;
+      const weeksOff = parseFloat($('weeksOff').value) || 0;
 
-      const monthlyHours = weeklyHours * 52 / 12;
-      const neededBeforeTax = (expenses + income) / (1 - taxRate);
-      const hourlyRate = neededBeforeTax / monthlyHours;
+      if (taxRate >= 0.9 || weeklyHours <= 0 || weeksOff >= 52) {
+        alert('Please check your tax rate, billable hours, and weeks off.');
+        return;
+      }
 
-      const result = document.getElementById('result');
-      result.style.display = 'block';
-      result.textContent =
-        'Minimum hourly rate: $' + hourlyRate.toFixed(2) + '\n' +
-        'Required monthly revenue (before tax): $' + neededBeforeTax.toFixed(2);
-      result.style.whiteSpace = 'pre-line';
+      const workWeeks = 52 - weeksOff;
+      const annualHours = weeklyHours * workWeeks;
+      const monthlyHours = annualHours / 12;
+      const monthlyNeeded = (expenses + income) / (1 - taxRate);
+      const hourlyRate = monthlyNeeded / monthlyHours;
+
+      $('rate').textContent = money(hourlyRate) + ' / hour';
+      $('daily').textContent = money(hourlyRate * (weeklyHours / 5));
+      $('weekly').textContent = money(hourlyRate * weeklyHours);
+      $('monthly').textContent = money(monthlyNeeded);
+      $('annual').textContent = money(monthlyNeeded * 12);
+      $('result').style.display = 'block';
+
+      // Save inputs for next visit
+      fields.forEach(f => localStorage.setItem('calc-' + f, $(f).value));
+    });
+
+    $('copy').addEventListener('click', () => {
+      const text = $('rate').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        $('copy').textContent = 'Copied!';
+        setTimeout(() => $('copy').textContent = 'Copy hourly rate', 2000);
+      });
     });
   </script>
 </body>
