@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Freelancer Hourly Rate Calculator (Free Tool)</title>
-  <meta name="description" content="Free freelancer hourly rate calculator. Find the minimum rate to charge based on expenses, taxes, income goal, time off, and billable hours.">
+  <meta name="description"
+    content="Free freelancer hourly rate calculator. Find the minimum rate to charge based on expenses, taxes, income goal, time off, and billable hours.">
   <link rel="stylesheet" href="styles.css">
   <!-- <style>
     * { box-sizing: border-box; }
@@ -33,10 +35,12 @@
     #result { display: none; }
   </style> -->
 </head>
+
 <body>
   <header>
     <h1>Freelancer Hourly Rate Calculator</h1>
-    <p>Find the minimum hourly rate you should charge to cover your costs, taxes, and income goal. Your numbers stay in your browser.</p>
+    <p>Find the minimum hourly rate you should charge to cover your costs, taxes, and income goal. Your numbers stay in
+      your browser.</p>
   </header>
 
   <main>
@@ -68,10 +72,22 @@
       <p>Minimum hourly rate</p>
       <div class="big" id="rate"></div>
       <table>
-        <tr><td>Daily rate (5-day week)</td><td id="daily"></td></tr>
-        <tr><td>Weekly revenue needed</td><td id="weekly"></td></tr>
-        <tr><td>Monthly revenue needed (before tax)</td><td id="monthly"></td></tr>
-        <tr><td>Annual revenue needed (before tax)</td><td id="annual"></td></tr>
+        <tr>
+          <td>Daily rate (5-day week)</td>
+          <td id="daily"></td>
+        </tr>
+        <tr>
+          <td>Weekly revenue needed</td>
+          <td id="weekly"></td>
+        </tr>
+        <tr>
+          <td>Monthly revenue needed (before tax)</td>
+          <td id="monthly"></td>
+        </tr>
+        <tr>
+          <td>Annual revenue needed (before tax)</td>
+          <td id="annual"></td>
+        </tr>
       </table>
       <button type="button" class="secondary" id="copy">Copy hourly rate</button>
     </div>
@@ -79,59 +95,72 @@
     <h2>How this calculator works</h2>
     <div class="card">
       <p><strong>1. Cover costs and income, then add tax:</strong><br>
-      Monthly revenue needed = (expenses + income) ÷ (1 − tax rate)</p>
+        Monthly revenue needed = (expenses + income) ÷ (1 − tax rate)</p>
       <p><strong>2. Count your real working hours:</strong><br>
-      Billable hours per year = weekly hours × (52 − weeks off)</p>
+        Billable hours per year = weekly hours × (52 − weeks off)</p>
       <p><strong>3. Divide revenue by hours:</strong><br>
-      Hourly rate = monthly revenue needed ÷ (annual hours ÷ 12)</p>
-      <p>Most freelancers overestimate their billable time. If you spend time on admin, sales, and invoicing, count only the hours you can bill to clients.</p>
+        Hourly rate = monthly revenue needed ÷ (annual hours ÷ 12)</p>
+      <p>Most freelancers overestimate their billable time. If you spend time on admin, sales, and invoicing, count only
+        the hours you can bill to clients.</p>
     </div>
-
+    <h2>Related guides</h2>
+    <div class="card">
+      <ul>
+        <li><a href="pricing-guide.html">How to Price Your Freelance Work</a></li>
+        <li><a href="hourly-vs-project.html">Hourly vs Project-Based Pricing</a></li>
+        <li><a href="billable-hours.html">How to Calculate Billable Hours</a></li>
+      </ul>
+    </div>
     <h2>Frequently asked questions</h2>
     <details>
       <summary>Should I include taxes in my rate?</summary>
-      <p>Yes. Income tax and self-employment tax reduce what you keep, so you need to charge enough to cover them. Enter your expected effective tax rate, which is often lower than your top bracket.</p>
+      <p>Yes. Income tax and self-employment tax reduce what you keep, so you need to charge enough to cover them. Enter
+        your expected effective tax rate, which is often lower than your top bracket.</p>
     </details>
     <details>
       <summary>What counts as billable hours?</summary>
-      <p>Only time spent on paid client work. Admin, marketing, email, and learning are not billable, even though they're part of the job.</p>
+      <p>Only time spent on paid client work. Admin, marketing, email, and learning are not billable, even though
+        they're part of the job.</p>
     </details>
     <details>
       <summary>Is my data stored or sent anywhere?</summary>
-      <p>No. Your values are saved only in your own browser so they're filled in next time. Nothing is sent to a server.</p>
+      <p>No. Your values are saved only in your own browser so they're filled in next time. Nothing is sent to a server.
+      </p>
     </details>
     <details>
       <summary>Should I charge hourly or by project?</summary>
-      <p>Hourly rates are simple to calculate, but project pricing often earns more because you're paid for results, not time. Use this calculator to set your baseline, then price projects above it.</p>
+      <p>Hourly rates are simple to calculate, but project pricing often earns more because you're paid for results, not
+        time. Use this calculator to set your baseline, then price projects above it.</p>
     </details>
   </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <strong>Freelancer Hourly Rate Calculator</strong>
-        <p>Free tools and guides for freelancers.</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Freelancer Hourly Rate Calculator</strong>
+          <p>Free tools and guides for freelancers.</p>
+        </div>
+        <div>
+          <strong>Tools</strong>
+          <a href="index.html">Hourly Rate Calculator</a>
+        </div>
+        <div>
+          <strong>Guides</strong>
+          <a href="pricing-guide.html">How to Price Your Work</a>
+          <a href="hourly-vs-project.html">Hourly vs Project Pricing</a>
+          <a href="billable-hours.html">Calculating Billable Hours</a>
+        </div>
+        <div>
+          <strong>Site</strong>
+          <a href="about.html">About</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
       </div>
-      <div>
-        <strong>Tools</strong>
-        <a href="index.html">Hourly Rate Calculator</a>
-      </div>
-      <div>
-        <strong>Guides</strong>
-        <a href="pricing-guide.html">How to Price Your Work</a>
-        <a href="hourly-vs-project.html">Hourly vs Project Pricing</a>
-        <a href="billable-hours.html">Calculating Billable Hours</a>
-      </div>
-      <div>
-        <strong>Site</strong>
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy Policy</a>
-      </div>
+      <p class="copyright">&copy; [YEAR] Freelancer Hourly Rate Calculator. Results are estimates, not financial or tax
+        advice.</p>
     </div>
-    <p class="copyright">&copy; [YEAR] Freelancer Hourly Rate Calculator. Results are estimates, not financial or tax advice.</p>
-  </div>
-</footer>
+  </footer>
 
   <script>
     const $ = id => document.getElementById(id);
@@ -185,4 +214,5 @@
     });
   </script>
 </body>
+
 </html>
